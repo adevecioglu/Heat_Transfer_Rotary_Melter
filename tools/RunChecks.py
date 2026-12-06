@@ -38,11 +38,18 @@ def main():
             if command is None:
                 raise FileNotFoundError(f'Could not resolve Node.js: {node_error}')
             result = subprocess.run(command, cwd=output, env=env, capture_output=True, text=True,
-                                    encoding='utf-8', timeout=420)
+                                    encoding='utf-8', errors='replace', timeout=420)
             text = result.stdout+'\n'+result.stderr
             passed = result.returncode == 0
-        except subprocess.TimeoutExpired:
-            text = 'Timed out after 420 seconds.'
+        except subprocess.TimeoutExpired as error:
+            text = f'Timed out after {error.timeout} seconds.'
+            # Depending on the platform, text-mode timeouts can carry bytes.
+            # The child can be stopped in the middle of a UTF-8 character.
+            for channel, captured in (('stdout', error.stdout), ('stderr', error.stderr)):
+                if isinstance(captured, bytes):
+                    captured = captured.decode('utf-8', errors='replace')
+                if captured:
+                    text += f'\n\nPartial {channel}:\n{captured}'
             passed = False
         except OSError as error:
             text = f'Could not start check: {error}'

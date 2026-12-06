@@ -1,5 +1,15 @@
 # Automatic releases
 
+## 3.0.33 — Zaman aşımında test çıktıları korunuyor
+
+`tools.RunChecks`, zaman aşımına uğrayan alt sürecin standart çıktı ve hata akışlarını ayrı başlıklarla günlüğe yazıyor. Yarım kalan UTF-8 karakterleri `�` ile gösteriliyor. Zaman aşımı denetimi başarısız sayılıyor ve komut çıkış kodu 1 döndürüyor.
+
+Base commit: `98486a45b29354429600b5b15b78edc49eaccc94`. Local tag: `auto/v3.0.33`.
+
+Limitations:
+
+- Paket özeti yaması bu döngüde de uygulanamadı. Windows, `tools/VerifyDesktopPackage.py` ve `tests/test_packaged_reporting.py` için yazma erişimini reddetti.
+
 ## 3.0.32 — Node.js yolu bulunamadığında denetim raporu kaydediliyor
 
 `tools.RunChecks`, Node.js yürütülebilir dosyasının yolunu belirleyemediğinde her JavaScript denetimini gerekçesiyle başarısız olarak kaydediyor. Python ve C++ denetimlerine devam ediyor, `results.json` dosyasını yazıyor ve 1 çıkış kodu döndürüyor.
