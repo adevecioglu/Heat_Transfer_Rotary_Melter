@@ -34,14 +34,17 @@ def main():
         tasks += [('desktop', [sys.executable, str(PROJECT_ROOT/'app.py'), '--self-test', str(output/'desktop.json')])]
     results = []
     for name, command in tasks:
+        returncode = None
+        timed_out = False
         try:
             if command is None:
                 raise FileNotFoundError(f'Could not resolve Node.js: {node_error}')
             result = subprocess.run(command, cwd=output, env=env, capture_output=True, text=True,
                                     encoding='utf-8', errors='replace', timeout=420)
             text = result.stdout+'\n'+result.stderr
-            passed = result.returncode == 0
+            returncode = result.returncode
         except subprocess.TimeoutExpired as error:
+            timed_out = True
             text = f'Timed out after {error.timeout} seconds.'
             # Depending on the platform, text-mode timeouts can carry bytes.
             # The child can be stopped in the middle of a UTF-8 character.
@@ -50,12 +53,12 @@ def main():
                     captured = captured.decode('utf-8', errors='replace')
                 if captured:
                     text += f'\n\nPartial {channel}:\n{captured}'
-            passed = False
         except OSError as error:
             text = f'Could not start check: {error}'
-            passed = False
+        passed = returncode == 0
         (output / (name+'.log')).write_text(text, encoding='utf-8')
-        results.append({'name': name, 'passed': passed, 'log': name+'.log'})
+        results.append({'name': name, 'passed': passed, 'returncode': returncode,
+                        'timed_out': timed_out, 'log': name+'.log'})
         print(name+': '+('PASS' if passed else 'FAIL'), flush=True)
         if not passed:
             print(text[-1800:], flush=True)

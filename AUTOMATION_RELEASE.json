@@ -1,16 +1,16 @@
 {
-  "version": "3.0.33",
-  "previous_version": "3.0.32",
-  "tag": "auto/v3.0.33",
+  "version": "3.0.34",
+  "previous_version": "3.0.33",
+  "tag": "auto/v3.0.34",
   "project": "Heat_Transfer_Rotary_Melter",
-  "base_commit": "98486a45b29354429600b5b15b78edc49eaccc94",
+  "base_commit": "9be4f440663cd97b60b0a27cbf03948978af776d",
   "change_type": "patch",
-  "created_utc": "2026-12-06T01:42:14.363353+00:00",
+  "created_utc": "2026-12-06T11:40:51.235269+00:00",
   "existing_upgrade": false,
-  "title": "Zaman aşımında test çıktıları korunuyor",
-  "summary": "`tools.RunChecks`, zaman aşımına uğrayan alt sürecin standart çıktı ve hata akışlarını ayrı başlıklarla günlüğe yazıyor. Yarım kalan UTF-8 karakterleri `�` ile gösteriliyor. Zaman aşımı denetimi başarısız sayılıyor ve komut çıkış kodu 1 döndürüyor.",
+  "title": "Denetim raporu çıkış kodunu ve zaman aşımını kaydediyor",
+  "summary": "`tools.RunChecks`, `results.json` dosyasında her denetim için `returncode` ve `timed_out` alanlarını yazıyor. Alt süreç başlatılamadığında veya zaman aşımına uğradığında `returncode` değeri `null` oluyor. `timed_out` alanı bu iki durumu ayırt ediyor.",
   "limitations": [
-    "Paket özeti yaması bu döngüde de uygulanamadı. Windows, `tools/VerifyDesktopPackage.py` ve `tests/test_packaged_reporting.py` için yazma erişimini reddetti."
+    "Windows, `tools/VerifyDesktopPackage.py` ve `tests/test_packaged_reporting.py` dosyalarına yazma erişimini reddetti. Paket özeti denetimi bu döngüde uygulanamadı."
   ],
   "changed_files": [
     "tools/RunChecks.py"
@@ -25,7 +25,7 @@
         "tools.BuildCpp"
       ],
       "returncode": 0,
-      "seconds": 0.97
+      "seconds": 0.89
     },
     {
       "passed": true,
@@ -35,7 +35,7 @@
         "tools.RunChecks"
       ],
       "returncode": 0,
-      "seconds": 23.41
+      "seconds": 22.86
     },
     {
       "passed": true,
@@ -46,7 +46,7 @@
         "--check"
       ],
       "returncode": 0,
-      "seconds": 0.09
+      "seconds": 0.06
     }
   ]
 }

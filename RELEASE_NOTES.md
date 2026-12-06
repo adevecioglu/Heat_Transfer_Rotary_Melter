@@ -1,5 +1,15 @@
 # Automatic releases
 
+## 3.0.34 — Denetim raporu çıkış kodunu ve zaman aşımını kaydediyor
+
+`tools.RunChecks`, `results.json` dosyasında her denetim için `returncode` ve `timed_out` alanlarını yazıyor. Alt süreç başlatılamadığında veya zaman aşımına uğradığında `returncode` değeri `null` oluyor. `timed_out` alanı bu iki durumu ayırt ediyor.
+
+Base commit: `9be4f440663cd97b60b0a27cbf03948978af776d`. Local tag: `auto/v3.0.34`.
+
+Limitations:
+
+- Windows, `tools/VerifyDesktopPackage.py` ve `tests/test_packaged_reporting.py` dosyalarına yazma erişimini reddetti. Paket özeti denetimi bu döngüde uygulanamadı.
+
 ## 3.0.33 — Zaman aşımında test çıktıları korunuyor
 
 `tools.RunChecks`, zaman aşımına uğrayan alt sürecin standart çıktı ve hata akışlarını ayrı başlıklarla günlüğe yazıyor. Yarım kalan UTF-8 karakterleri `�` ile gösteriliyor. Zaman aşımı denetimi başarısız sayılıyor ve komut çıkış kodu 1 döndürüyor.
