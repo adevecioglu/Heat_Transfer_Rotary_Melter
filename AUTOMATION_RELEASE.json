@@ -1,16 +1,17 @@
 {
-  "version": "3.0.34",
-  "previous_version": "3.0.33",
-  "tag": "auto/v3.0.34",
+  "version": "3.0.35",
+  "previous_version": "3.0.34",
+  "tag": "auto/v3.0.35",
   "project": "Heat_Transfer_Rotary_Melter",
-  "base_commit": "9be4f440663cd97b60b0a27cbf03948978af776d",
+  "base_commit": "70c9f4192e1aebb8beb99bbb6b7d6639e7297880",
   "change_type": "patch",
-  "created_utc": "2026-12-06T11:40:51.235269+00:00",
+  "created_utc": "2026-12-06T16:40:46.152701+00:00",
   "existing_upgrade": false,
-  "title": "Denetim raporu çıkış kodunu ve zaman aşımını kaydediyor",
-  "summary": "`tools.RunChecks`, `results.json` dosyasında her denetim için `returncode` ve `timed_out` alanlarını yazıyor. Alt süreç başlatılamadığında veya zaman aşımına uğradığında `returncode` değeri `null` oluyor. `timed_out` alanı bu iki durumu ayırt ediyor.",
+  "title": "Denetim süreleri rapora eklendi",
+  "summary": "`tools.RunChecks`, alt süreci başlatma ve sonucunu bekleme süresini `results.json` dosyasındaki `seconds` alanına yazıyor ve konsolda gösteriyor. Ölçüm sistem saati değişikliklerinden etkilenmeyen bir sayaç kullanıyor.",
   "limitations": [
-    "Windows, `tools/VerifyDesktopPackage.py` ve `tests/test_packaged_reporting.py` dosyalarına yazma erişimini reddetti. Paket özeti denetimi bu döngüde uygulanamadı."
+    "Süreler bu çalıştırmada ölçülen bekleme süreleridir. Konsol ve dosyaya rapor yazma süreleri ölçüme dahil değildir.",
+    "Windows, paket doğrulayıcısı ve test dosyası için yazma erişimini reddetti. Paket özeti karşılaştırması açık kaldı ve paketli EXE testi çalıştırılmadı."
   ],
   "changed_files": [
     "tools/RunChecks.py"
@@ -25,7 +26,7 @@
         "tools.BuildCpp"
       ],
       "returncode": 0,
-      "seconds": 0.89
+      "seconds": 0.88
     },
     {
       "passed": true,
@@ -35,7 +36,7 @@
         "tools.RunChecks"
       ],
       "returncode": 0,
-      "seconds": 22.86
+      "seconds": 22.83
     },
     {
       "passed": true,
@@ -46,7 +47,7 @@
         "--check"
       ],
       "returncode": 0,
-      "seconds": 0.06
+      "seconds": 0.08
     }
   ]
 }

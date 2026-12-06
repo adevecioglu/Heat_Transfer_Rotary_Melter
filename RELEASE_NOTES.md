@@ -1,5 +1,16 @@
 # Automatic releases
 
+## 3.0.35 — Denetim süreleri rapora eklendi
+
+`tools.RunChecks`, alt süreci başlatma ve sonucunu bekleme süresini `results.json` dosyasındaki `seconds` alanına yazıyor ve konsolda gösteriyor. Ölçüm sistem saati değişikliklerinden etkilenmeyen bir sayaç kullanıyor.
+
+Base commit: `70c9f4192e1aebb8beb99bbb6b7d6639e7297880`. Local tag: `auto/v3.0.35`.
+
+Limitations:
+
+- Süreler bu çalıştırmada ölçülen bekleme süreleridir. Konsol ve dosyaya rapor yazma süreleri ölçüme dahil değildir.
+- Windows, paket doğrulayıcısı ve test dosyası için yazma erişimini reddetti. Paket özeti karşılaştırması açık kaldı ve paketli EXE testi çalıştırılmadı.
+
 ## 3.0.34 — Denetim raporu çıkış kodunu ve zaman aşımını kaydediyor
 
 `tools.RunChecks`, `results.json` dosyasında her denetim için `returncode` ve `timed_out` alanlarını yazıyor. Alt süreç başlatılamadığında veya zaman aşımına uğradığında `returncode` değeri `null` oluyor. `timed_out` alanı bu iki durumu ayırt ediyor.

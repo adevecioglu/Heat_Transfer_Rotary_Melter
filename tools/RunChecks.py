@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+from time import perf_counter
 from rotary_melter.Paths import PROJECT_ROOT, OUTPUTS_DIR, node_executable
 
 
@@ -36,6 +37,7 @@ def main():
     for name, command in tasks:
         returncode = None
         timed_out = False
+        started = perf_counter()
         try:
             if command is None:
                 raise FileNotFoundError(f'Could not resolve Node.js: {node_error}')
@@ -55,11 +57,12 @@ def main():
                     text += f'\n\nPartial {channel}:\n{captured}'
         except OSError as error:
             text = f'Could not start check: {error}'
+        seconds = perf_counter() - started
         passed = returncode == 0
         (output / (name+'.log')).write_text(text, encoding='utf-8')
         results.append({'name': name, 'passed': passed, 'returncode': returncode,
-                        'timed_out': timed_out, 'log': name+'.log'})
-        print(name+': '+('PASS' if passed else 'FAIL'), flush=True)
+                        'timed_out': timed_out, 'seconds': seconds, 'log': name+'.log'})
+        print(f"{name}: {'PASS' if passed else 'FAIL'} ({seconds:.2f} s)", flush=True)
         if not passed:
             print(text[-1800:], flush=True)
     report = {'passed': all(item['passed'] for item in results), 'checks': results}
